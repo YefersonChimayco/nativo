@@ -1,0 +1,379 @@
+<!-- /*
+* Bootstrap 5
+* Template Name: Furni
+* Template Author: Untree.co
+* Template URI: https://untree.co/
+* License: https://creativecommons.org/licenses/by/3.0/
+*/ -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="author" content="Untree.co">
+  <link rel="shortcut icon" href="mrr.png">
+
+  <meta name="description" content="" />
+  <meta name="keywords" content="bootstrap, bootstrap4" />
+
+		<!-- Bootstrap CSS -->
+		<link href="css/bootstrap.min.css" rel="stylesheet">
+		<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+		<link href="css/tiny-slider.css" rel="stylesheet">
+		<link href="css/style.css" rel="stylesheet">
+		<title>ZAPATERIA NATIVO</title>
+	</head>
+
+	<body>
+
+		<!-- Start Header/Navigation -->
+		<nav class="custom-navbar navbar navbar navbar-expand-md navbar-dark bg-dark" arial-label="Furni navigation bar">
+
+			<div class="container">
+				<a class="navbar-brand" href="index.html">Furni<span>.</span></a>
+
+				<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsFurni" aria-controls="navbarsFurni" aria-expanded="false" aria-label="Toggle navigation">
+					<span class="navbar-toggler-icon"></span>
+				</button>
+
+				<div class="collapse navbar-collapse" id="navbarsFurni">
+					<ul class="custom-navbar-nav navbar-nav ms-auto mb-2 mb-md-0">
+						<li class="nav-item ">
+							<a class="nav-link" href="index.html">Inicio</a>
+						</li>
+						<li><a class="nav-link" href="shop.html">Productos</a></li>
+						<li><a class="nav-link" href="encuesta.html">Encuesta</a></li>
+						<li class="nav-item active"><a class="nav-link" href="estadistica.html">estadistica</a></li>
+						<li><a class="nav-link" href="blog.html">Blog</a></li>
+						<li><a class="nav-link" href="contact.html">Contactanos</a></li>
+					</ul>
+					<select id="languageSwitcher" class="form-select form-select-sm ms-3" style="width: auto;">
+            <option value="es">🇪🇸 Español</option>
+            <option value="en">🇬🇧 English</option>
+            <option value="pt">🇧🇷 Português</option>
+          </select>
+
+					<ul class="custom-navbar-cta navbar-nav mb-2 mb-md-0 ms-5">
+						<li><a class="nav-link" href="#"><img src="images/user.svg"></a></li>
+						<li><a class="nav-link" href="cart.html"><img src="images/cart.svg"></a></li>
+					</ul>
+				</div>
+			</div>
+				
+		</nav>
+		<!-- End Header/Navigation -->
+
+		<!-- Start Hero Section -->
+			<div class="hero">
+				<div class="container">
+					<div class="row justify-content-between">
+						<div class="col-lg-5">
+							<div class="intro-excerpt">
+								<h1><span clsas="d-block">ZAPATOS NATIVO</span></h1>
+								<p class="mb-4">los mejores calzados de vestir, para verte elegante en ocaciones especiales </p>
+								<p><a href="" class="btn btn-secondary me-2">Ver Mas</a><a href="#" class="btn btn-white-outline">Nosotros</a></p>
+							</div>
+						</div>
+						<div class="col-lg-7">
+							<div class="hero-img-wrap">
+								<img src="images/taba2.png" class="img-fluid">
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		<!-- End Hero Section -->
+
+  <!-- Bootstrap 5 -->
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+   
+    h1, h2 {
+      text-align: center;
+      color: #222;
+      margin-bottom: 25px;
+    }
+    .card {
+      border-radius: 15px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .progress {
+      height: 20px;
+      border-radius: 10px;
+    }
+    .chart-container {
+      width: 100%;
+      max-width: 600px;
+      margin: 20px auto;
+    }
+    .table {
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+  </style>
+</head>
+
+<body><BR>
+</BR>
+<BR>
+</BR>
+  <div class="container">
+    <h1>📊 Resultados de la Encuesta</h1>
+    <p class="text-center text-muted">Resumen general de las respuestas recopiladas de nuestros clientes.</p>
+
+    <!-- SECCIÓN 1: TABLA DE RESULTADOS -->
+    <div class="card p-4 mb-5">
+      <h2 class="text-center mb-4">Respuestas Individuales</h2>
+      <table class="table table-bordered" id="tablaResultados">
+        <thead class="table-dark">
+          <tr><th>Pregunta</th><th>Respuesta</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <!-- SECCIÓN 2: GRÁFICO DE SATISFACCIÓN -->
+    <div class="card p-4 mb-5 text-center">
+      <h2>Grado de Satisfacción</h2>
+      <div class="chart-container">
+        <canvas id="graficoSatisfaccion"></canvas>
+      </div>
+    </div>
+
+    <!-- SECCIÓN 3: ESTADÍSTICAS NUMÉRICAS -->
+    <div class="row g-4 mb-5">
+      <div class="col-md-4">
+        <div class="card text-center p-3">
+          <h4>Clientes satisfechos</h4>
+          <h2 class="text-success" id="satisfechos">0%</h2>
+          <div class="progress">
+            <div id="barraSatisfechos" class="progress-bar bg-success" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card text-center p-3">
+          <h4>Clientes regulares</h4>
+          <h2 class="text-warning" id="regulares">0%</h2>
+          <div class="progress">
+            <div id="barraRegulares" class="progress-bar bg-warning" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card text-center p-3">
+          <h4>Clientes insatisfechos</h4>
+          <h2 class="text-danger" id="insatisfechos">0%</h2>
+          <div class="progress">
+            <div id="barraInsatisfechos" class="progress-bar bg-danger" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECCIÓN 4: GRÁFICO DE TIPOS DE CALZADO -->
+    <div class="card p-4 mb-5 text-center">
+      <h2>Preferencias de Calzado</h2>
+      <div class="chart-container">
+        <canvas id="graficoZapatos"></canvas>
+      </div>
+    </div>
+
+    <!-- SECCIÓN 5: PIE DE PÁGINA -->
+    <footer class="text-center mt-5 text-muted">
+      © <script>document.write(new Date().getFullYear())</script> Zapatería Nativo | Datos simulados para demostración.
+    </footer>
+  </div>
+
+  <script>
+    // Recuperar datos de la encuesta
+    const datos = JSON.parse(localStorage.getItem("encuestaNativo")) || {};
+    const tbody = document.querySelector("#tablaResultados tbody");
+
+    if (Object.keys(datos).length > 0) {
+      for (const [pregunta, respuesta] of Object.entries(datos)) {
+        const fila = document.createElement("tr");
+        fila.innerHTML = `<td>${pregunta}</td><td>${respuesta}</td>`;
+        tbody.appendChild(fila);
+      }
+    } else {
+      tbody.innerHTML = "<tr><td colspan='2' class='text-center text-muted'>No hay respuestas registradas.</td></tr>";
+    }
+
+    // Datos simulados para los gráficos
+    const satisfechos = 65;
+    const regulares = 25;
+    const insatisfechos = 10;
+
+    // Actualizar texto y barras
+    document.getElementById("satisfechos").textContent = satisfechos + "%";
+    document.getElementById("barraSatisfechos").style.width = satisfechos + "%";
+
+    document.getElementById("regulares").textContent = regulares + "%";
+    document.getElementById("barraRegulares").style.width = regulares + "%";
+
+    document.getElementById("insatisfechos").textContent = insatisfechos + "%";
+    document.getElementById("barraInsatisfechos").style.width = insatisfechos + "%";
+
+    // Gráfico de satisfacción general
+    new Chart(document.getElementById("graficoSatisfaccion"), {
+      type: "doughnut",
+      data: {
+        labels: ["Satisfechos", "Regulares", "Insatisfechos"],
+        datasets: [{
+          data: [satisfechos, regulares, insatisfechos],
+          backgroundColor: ["#198754", "#ffc107", "#dc3545"]
+        }]
+      },
+      options: {
+        plugins: {
+          legend: { position: "bottom" }
+        }
+      }
+    });
+
+    // Gráfico de tipos de calzado preferido
+    new Chart(document.getElementById("graficoZapatos"), {
+      type: "bar",
+      data: {
+        labels: ["Zapatos de vestir", "Botines", "Sandalias", "Zapatillas"],
+        datasets: [{
+          label: "Preferencias (%)",
+          data: [40, 25, 15, 20],
+          backgroundColor: ["#d4a373", "#198754", "#0d6efd", "#6f42c1"]
+        }]
+      },
+      options: {
+        scales: {
+          y: { beginAtZero: true, max: 100 }
+        }
+      }
+    });
+  </script>
+
+  <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+<!-- Start Footer Section -->
+		<footer class="footer-section">
+			<div class="container relative">
+
+				<div class="sofa-img">
+					<img src="images/taba5.jpg" alt="Image" class="img-fluid">
+				</div>
+
+				<div class="row">
+  <div class="col-lg-8">
+    <div class="subscription-form">
+      <h3 class="d-flex align-items-center">
+        <span class="me-1">
+          <img src="images/envelope-outline.svg" alt="Suscripción" class="img-fluid">
+        </span>
+        <span>Suscríbete a nuestro boletín</span>
+      </h3>
+
+      <form action="#" class="row g-3">
+        <div class="col-auto">
+          <input type="text" class="form-control" placeholder="Ingresa tu nombre">
+        </div>
+        <div class="col-auto">
+          <input type="email" class="form-control" placeholder="Ingresa tu correo electrónico">
+        </div>
+        <div class="col-auto">
+          <button class="btn btn-primary">
+            <span class="fa fa-paper-plane"></span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="row g-5 mb-5">
+  <div class="col-lg-4">
+    <div class="mb-4 footer-logo-wrap">
+      <a href="#" class="footer-logo">Zapatos nativos<span>.</span></a>
+    </div>
+    <p class="mb-4">
+      En <strong>Eleganz</strong> creamos zapatos de vestir con estilo, comodidad y distinción. Cada par es elaborado con materiales de primera calidad y un diseño que refleja elegancia en cada paso. Viste con confianza, camina con clase.
+    </p>
+
+    <ul class="list-unstyled custom-social">
+      <li><a href="#"><span class="fa fa-brands fa-facebook-f"></span></a></li>
+      <li><a href="#"><span class="fa fa-brands fa-twitter"></span></a></li>
+      <li><a href="#"><span class="fa fa-brands fa-instagram"></span></a></li>
+      <li><a href="#"><span class="fa fa-brands fa-linkedin"></span></a></li>
+    </ul>
+  </div>
+
+  <div class="col-lg-8">
+    <div class="row links-wrap">
+      <div class="col-6 col-sm-6 col-md-3">
+        <ul class="list-unstyled">
+          <li><a href="#">Sobre nosotros</a></li>
+          <li><a href="#">Colección</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Contáctanos</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-sm-6 col-md-3">
+        <ul class="list-unstyled">
+          <li><a href="#">Atención al cliente</a></li>
+          <li><a href="#">Preguntas frecuentes</a></li>
+          <li><a href="#">Chat en vivo</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-sm-6 col-md-3">
+        <ul class="list-unstyled">
+          <li><a href="#">Trabaja con nosotros</a></li>
+          <li><a href="#">Nuestro equipo</a></li>
+          <li><a href="#">Política de privacidad</a></li>
+          <li><a href="#">Términos y condiciones</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-sm-6 col-md-3">
+        <ul class="list-unstyled">
+          <li><a href="#">Zapatos Oxford</a></li>
+          <li><a href="#">Mocasines Clásicos</a></li>
+          <li><a href="#">Derby de Cuero</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="border-top copyright">
+  <div class="row pt-4">
+    <div class="col-lg-6">
+      <p class="mb-2 text-center text-lg-start">
+        Copyright &copy;
+        <script>document.write(new Date().getFullYear());</script>. Todos los derechos reservados. —
+        Diseñado con pasión por <a href="#">Eleganz</a>.
+      </p>
+    </div>
+  </div>
+</div>
+
+						</div>
+
+						<div class="col-lg-6 text-center text-lg-end">
+							<ul class="list-unstyled d-inline-flex ms-auto">
+								<li class="me-4"><a href="#">Terms &amp; Conditions</a></li>
+								<li><a href="#">Privacy Policy</a></li>
+							</ul>
+						</div>
+
+					</div>
+				</div>
+
+			</div>
+		</footer>
+		<!-- End Footer Section -->	
+</html>
